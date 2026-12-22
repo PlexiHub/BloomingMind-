@@ -83,6 +83,8 @@ export const ASSETS = {
 export const CONTACT_INFO = {
   phoneDisplay: '01410-999409',
   phoneHref: 'tel:+8801410999409',
+  whatsappHref:
+    'https://wa.me/8801410999409?text=Hello%20Blooming%20Mind%2C%20I%20would%20like%20to%20inquire%20about%20therapy%20services.',
   email: 'bd.bloomingmind@gmail.com',
   emailHref: 'mailto:bd.bloomingmind@gmail.com',
   location: 'Narayanganj, Bangladesh',

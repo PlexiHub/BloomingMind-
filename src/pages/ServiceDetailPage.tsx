@@ -6,9 +6,11 @@ import {
   Check,
   ChevronDown,
   Clock,
+  Phone,
   Users,
 } from 'lucide-react';
 import {
+  CONTACT_INFO,
   THERAPY_SERVICES,
   type ServiceId,
   type TherapyService,
@@ -93,24 +95,23 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                   </span>
                 </div>
 
-                <div className="mt-7 flex flex-wrap items-center gap-4">
+                <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-4 w-full max-w-[460px]">
                   <button
                     type="button"
                     onClick={() => onBookService(service.id)}
-                    className="inline-flex items-center justify-center gap-2.5 bg-[#0C7C7B] hover:bg-[#096463] active:scale-[0.98] text-white text-[14.5px] font-semibold px-6 py-3.5 rounded-full shadow-[0_6px_18px_rgba(12,124,123,0.22)] transition-all whitespace-nowrap shrink-0"
+                    className="w-full inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#0C7C7B] hover:bg-[#096463] active:scale-[0.98] text-white text-[13px] sm:text-[14.5px] font-semibold px-3 sm:px-5 py-3.5 rounded-full shadow-[0_6px_18px_rgba(12,124,123,0.22)] transition-all whitespace-nowrap"
                   >
                     <Calendar className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>Book {service.title}</span>
-                    <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Book Appointment</span>
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={() => onNavigate({ page: 'contact' })}
-                    className="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-full bg-white/85 hover:bg-white text-[#132B47] font-bold text-sm transition-colors whitespace-nowrap shrink-0"
+                  <a
+                    href={CONTACT_INFO.phoneHref}
+                    className="w-full inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-3.5 rounded-full bg-white hover:bg-[#F4FAF9] text-[#132B47] border border-[#CFE5E5] font-bold text-[13px] sm:text-[14.5px] shadow-xs transition-colors whitespace-nowrap"
                   >
-                    <span>Ask a Question</span>
-                  </button>
+                    <Phone className="w-4 h-4 text-[#0C7C7B] shrink-0" aria-hidden="true" />
+                    <span>Call Now</span>
+                  </a>
                 </div>
               </div>
 

@@ -106,16 +106,14 @@ export function generateBookingReference(seedNumber?: number): string {
 export interface ContactFormInput {
   fullName: string;
   phone: string;
-  email: string;
-  topic: string;
-  message: string;
+  childAge: string;
+  interestedIn: string;
 }
 
 export interface ContactValidationErrors {
   fullName?: string;
   phone?: string;
-  email?: string;
-  message?: string;
+  childAge?: string;
 }
 
 export interface ConfirmedContactInquiry extends ContactFormInput {
@@ -124,30 +122,23 @@ export interface ConfirmedContactInquiry extends ContactFormInput {
 }
 
 /**
- * Validates the dedicated Contact page inquiry form.
+ * Validates the Request a call back contact form.
  */
 export function validateContactForm(input: ContactFormInput): ContactValidationErrors {
   const errors: ContactValidationErrors = {};
 
   if (!input.fullName.trim() || input.fullName.trim().length < 2) {
-    errors.fullName = 'Please enter your full name.';
+    errors.fullName = 'Please enter your name.';
   }
 
   if (!input.phone.trim()) {
-    errors.phone = 'Please enter a phone number so we can reach you.';
+    errors.phone = 'Please enter your phone number.';
   } else if (!isValidPhoneNumber(input.phone)) {
     errors.phone = 'Enter a valid phone number (e.g., 01410-999409).';
   }
 
-  if (input.email.trim()) {
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(input.email.trim())) {
-      errors.email = 'Please enter a valid email address.';
-    }
-  }
-
-  if (!input.message.trim() || input.message.trim().length < 10) {
-    errors.message = 'Please write a brief message (at least 10 characters).';
+  if (!input.childAge.trim()) {
+    errors.childAge = "Please enter your child's age.";
   }
 
   return errors;

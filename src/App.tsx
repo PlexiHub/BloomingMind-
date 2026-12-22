@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ServicesSection } from './components/ServicesSection';
+import { FirstMonthSection } from './components/FirstMonthSection';
 import { AboutSection } from './components/AboutSection';
 import { WhyChooseSection } from './components/WhyChooseSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { CtaBanner } from './components/CtaBanner';
 import { Footer } from './components/Footer';
+import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { AppointmentModal, StoryModal } from './components/Modals';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { AboutPage } from './pages/AboutPage';
@@ -127,6 +129,7 @@ export default function App() {
                 navigate({ page: 'service', serviceId })
               }
             />
+            <FirstMonthSection />
             <AboutSection />
             <WhyChooseSection />
             <TestimonialsSection />
@@ -165,6 +168,8 @@ export default function App() {
       </main>
 
       <Footer onNavigate={navigate} />
+
+      <FloatingWhatsAppButton />
 
       <AppointmentModal
         isOpen={bookingModalOpen}

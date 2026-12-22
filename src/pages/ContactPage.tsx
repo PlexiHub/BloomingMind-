@@ -1,13 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Calendar,
-  CheckCircle2,
-  Clock,
-  Mail,
-  MapPin,
-  Phone,
-  Send,
-} from 'lucide-react';
+import { CheckCircle2, ChevronDown } from 'lucide-react';
 import { CONTACT_INFO, THERAPY_SERVICES } from '../data/content';
 import {
   generateInquiryReference,
@@ -23,22 +15,19 @@ interface ContactPageProps {
   onInquirySubmitted: (inquiry: ConfirmedContactInquiry) => void;
 }
 
-const TOPIC_OPTIONS = [
-  'General Inquiry',
+const INTEREST_OPTIONS = [
+  'Not sure yet',
   ...THERAPY_SERVICES.map((s) => s.title),
-  'Preschool / Special School Admission',
 ];
 
 export const ContactPage: React.FC<ContactPageProps> = ({
-  onBookClick,
   onInquirySubmitted,
 }) => {
   const [form, setForm] = useState<ContactFormInput>({
     fullName: '',
     phone: '',
-    email: '',
-    topic: TOPIC_OPTIONS[0],
-    message: '',
+    childAge: '',
+    interestedIn: INTEREST_OPTIONS[0],
   });
   const [errors, setErrors] = useState<ContactValidationErrors>({});
   const [submitted, setSubmitted] = useState<ConfirmedContactInquiry | null>(null);
@@ -58,324 +47,264 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     onInquirySubmitted(record);
   };
 
-  const handleSendAnother = () => {
+  const handleReset = () => {
     setSubmitted(null);
     setForm({
       fullName: '',
       phone: '',
-      email: '',
-      topic: TOPIC_OPTIONS[0],
-      message: '',
+      childAge: '',
+      interestedIn: INTEREST_OPTIONS[0],
     });
     setErrors({});
   };
 
   return (
-    <div>
-      {/* Header Banner */}
-      <section className="pt-6 sm:pt-8 pb-8 sm:pb-10">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-[28px] sm:rounded-[34px] bg-gradient-to-br from-[#F3FAFE] via-[#F7FCFF] to-[#EBF7F4] border border-[#E5F2F7] px-6 py-8 sm:px-12 sm:py-11 text-center">
-            <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#E1F6EA] text-[#14683E] text-[13.5px] font-bold mb-4">
-              Get in Touch
-            </span>
-            <h1 className="text-[30px] sm:text-[42px] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#132B47]">
-              Contact <span className="text-[#0C7C7B]">Blooming Mind</span>
+    <section className="w-full bg-[#124844] text-white py-14 sm:py-20 lg:py-24">
+      <div className="max-w-[1120px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Direct Contact Info */}
+          <div className="lg:col-span-5">
+            <h1
+              className="text-[36px] sm:text-[44px] font-bold leading-[1.15] tracking-[-0.01em] text-white max-w-[360px]"
+              style={{ fontFamily: 'var(--font-hand)' }}
+            >
+              Let&apos;s talk about your child
             </h1>
-            <p className="mt-3.5 text-[15.5px] sm:text-[16.5px] leading-[1.65] text-[#283E59] font-medium max-w-[620px] mx-auto">
-              Have questions about speech therapy, occupational therapy, ABA, or school
-              admissions? Reach out to our care coordinators in Narayanganj—we are happy to guide you.
+
+            <p className="mt-4 text-[15px] leading-[1.6] text-[#B4D1CD] max-w-[360px] font-normal">
+              Leave your number and we&apos;ll call you back. Or reach us directly.
             </p>
-          </div>
-        </div>
-      </section>
 
-      {/* Main Split: Contact Info + Validated Inquiry Form */}
-      <section className="pb-12 sm:pb-16">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-start">
-            {/* Left: Clinic Contact Cards */}
-            <div className="lg:col-span-5 space-y-5">
-              <div className="rounded-[26px] bg-white border border-[#E4EFF4] shadow-[0_10px_30px_rgba(19,43,71,0.05)] p-6 sm:p-7 space-y-5">
-                <h2 className="text-[20px] font-extrabold text-[#132B47]">
-                  Direct Contact Details
-                </h2>
-
-                <div className="space-y-4">
+            <ul className="mt-9 space-y-5">
+              {/* Phone */}
+              <li className="flex items-start gap-3.5">
+                <span
+                  aria-hidden="true"
+                  className="w-2.5 h-2.5 rounded-full bg-[#EE4D4D] mt-2 shrink-0"
+                />
+                <div>
+                  <p className="text-[12px] font-medium text-[#9AC0BC] leading-none">
+                    Phone
+                  </p>
                   <a
                     href={CONTACT_INFO.phoneHref}
-                    className="flex items-start gap-3.5 group rounded-2xl p-3 -mx-3 hover:bg-[#F3FAF8] transition-colors"
+                    className="mt-1.5 inline-block text-[15px] font-semibold text-white hover:text-[#B4E8E0] transition-colors tabular-nums"
                   >
-                    <span className="w-11 h-11 rounded-2xl bg-[#E3F7ED] text-[#0C7C7B] flex items-center justify-center shrink-0">
-                      <Phone className="w-5 h-5" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#4F6580]">
-                        Phone &amp; Helpline
-                      </p>
-                      <p className="text-[16px] font-extrabold text-[#132B47] group-hover:text-[#0C7C7B] transition-colors mt-0.5 tabular-nums">
-                        {CONTACT_INFO.phoneDisplay}
-                      </p>
-                      <p className="text-xs text-[#4F6580] mt-0.5">
-                        Call directly for quick assessment inquiries
-                      </p>
-                    </div>
+                    {CONTACT_INFO.phoneDisplay}
                   </a>
+                </div>
+              </li>
 
+              {/* Email */}
+              <li className="flex items-start gap-3.5">
+                <span
+                  aria-hidden="true"
+                  className="w-2.5 h-2.5 rounded-full bg-[#3298EB] mt-2 shrink-0"
+                />
+                <div>
+                  <p className="text-[12px] font-medium text-[#9AC0BC] leading-none">
+                    Email
+                  </p>
                   <a
                     href={CONTACT_INFO.emailHref}
-                    className="flex items-start gap-3.5 group rounded-2xl p-3 -mx-3 hover:bg-[#F3FAF8] transition-colors"
+                    className="mt-1.5 inline-block text-[15px] font-semibold text-white hover:text-[#B4E8E0] transition-colors break-all"
                   >
-                    <span className="w-11 h-11 rounded-2xl bg-[#E2F2FD] text-[#1F78B4] flex items-center justify-center shrink-0">
-                      <Mail className="w-5 h-5" aria-hidden="true" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#4F6580]">
-                        Email Address
-                      </p>
-                      <p className="text-[15.5px] font-extrabold text-[#132B47] group-hover:text-[#0C7C7B] transition-colors mt-0.5 break-all">
-                        {CONTACT_INFO.email}
-                      </p>
-                      <p className="text-xs text-[#4F6580] mt-0.5">
-                        We respond to all parent emails within one business day
-                      </p>
-                    </div>
+                    {CONTACT_INFO.email}
                   </a>
-
-                  <div className="flex items-start gap-3.5 p-3 -mx-3">
-                    <span className="w-11 h-11 rounded-2xl bg-[#FDECEF] text-[#D95B73] flex items-center justify-center shrink-0">
-                      <MapPin className="w-5 h-5" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#4F6580]">
-                        Center Location
-                      </p>
-                      <p className="text-[15px] font-bold text-[#132B47] mt-0.5 leading-snug">
-                        {CONTACT_INFO.fullAddress}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3.5 p-3 -mx-3">
-                    <span className="w-11 h-11 rounded-2xl bg-[#FEEFD3] text-[#C47B1B] flex items-center justify-center shrink-0">
-                      <Clock className="w-5 h-5" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#4F6580]">
-                        Visiting Hours
-                      </p>
-                      <p className="text-[14.5px] font-bold text-[#132B47] mt-0.5">
-                        {CONTACT_INFO.hoursWeekday}
-                      </p>
-                      <p className="text-[13.5px] font-semibold text-[#4F6580] mt-0.5">
-                        {CONTACT_INFO.hoursClosed}
-                      </p>
-                    </div>
-                  </div>
                 </div>
-              </div>
+              </li>
 
-              {/* Ready to Book Card */}
-              <div className="rounded-[26px] bg-[#0B7C7C] text-white p-6 sm:p-7">
-                <h2 className="text-[19px] font-extrabold">
-                  Prefer to Schedule an Assessment Now?
-                </h2>
-                <p className="mt-2 text-sm text-white/90 leading-relaxed font-medium">
-                  Choose a therapy service and preferred time slot directly through our quick
-                  appointment booking form.
-                </p>
-                <button
-                  type="button"
-                  onClick={onBookClick}
-                  className="mt-5 inline-flex items-center justify-center gap-2 bg-white hover:bg-[#F0FAF9] text-[#132B47] text-sm font-bold px-6 py-3 rounded-full shadow-xs transition-colors"
-                >
-                  <Calendar className="w-4 h-4 text-[#0C7C7B]" aria-hidden="true" />
-                  <span>Book an Appointment</span>
-                </button>
-              </div>
-            </div>
+              {/* Visit */}
+              <li className="flex items-start gap-3.5">
+                <span
+                  aria-hidden="true"
+                  className="w-2.5 h-2.5 rounded-full bg-[#52C14B] mt-2 shrink-0"
+                />
+                <div>
+                  <p className="text-[12px] font-medium text-[#9AC0BC] leading-none">
+                    Visit
+                  </p>
+                  <p className="mt-1.5 text-[15px] font-semibold text-white">
+                    {CONTACT_INFO.location}
+                  </p>
+                </div>
+              </li>
 
-            {/* Right: Contact Form */}
-            <div className="lg:col-span-7">
-              <div className="rounded-[26px] bg-white border border-[#E4EFF4] shadow-[0_10px_30px_rgba(19,43,71,0.05)] p-6 sm:p-9">
-                {submitted ? (
-                  <div className="text-center py-6">
-                    <div className="w-16 h-16 rounded-full bg-[#E3F7ED] text-[#0C7C7B] flex items-center justify-center mx-auto mb-4">
-                      <CheckCircle2 className="w-9 h-9" />
-                    </div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#0C7C7B]">
-                      Reference ID:{' '}
-                      <span className="font-mono tabular-nums">{submitted.referenceId}</span>
-                    </p>
-                    <h2
-                      id="contact-confirmation-heading"
-                      className="text-2xl font-extrabold text-[#132B47] mt-1.5"
-                    >
-                      Message Received, {submitted.fullName}!
-                    </h2>
-                    <p className="mt-2.5 text-sm sm:text-[15px] text-[#3A506B] max-w-[460px] mx-auto leading-relaxed font-medium">
-                      Thank you for reaching out to Blooming Mind. Our team will contact you at{' '}
-                      <strong className="text-[#132B47]">{submitted.phone}</strong> regarding{' '}
-                      <strong className="text-[#132B47]">{submitted.topic}</strong>.
-                    </p>
+              {/* Open */}
+              <li className="flex items-start gap-3.5">
+                <span
+                  aria-hidden="true"
+                  className="w-2.5 h-2.5 rounded-full bg-[#F3C22E] mt-2 shrink-0"
+                />
+                <div>
+                  <p className="text-[12px] font-medium text-[#9AC0BC] leading-none">
+                    Open
+                  </p>
+                  <p className="mt-1.5 text-[15px] font-semibold text-white">
+                    Saturday to Thursday, 9 am to 7 pm
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
 
-                    <div className="mt-6 flex flex-wrap justify-center gap-3">
-                      <button
-                        type="button"
-                        onClick={handleSendAnother}
-                        className="bg-[#0C7C7B] hover:bg-[#096463] text-white text-sm font-bold px-6 py-3 rounded-full transition-colors"
-                      >
-                        Send Another Message
-                      </button>
-                      <button
-                        type="button"
-                        onClick={onBookClick}
-                        className="border border-[#CFE5E5] hover:bg-[#F3FAFA] text-[#132B47] text-sm font-bold px-6 py-3 rounded-full transition-colors"
-                      >
-                        Book an Appointment
-                      </button>
-                    </div>
+          {/* Right Column: Request a call back card */}
+          <div className="lg:col-span-7 flex lg:justify-end">
+            <div className="w-full max-w-[540px] rounded-[24px] bg-[#F5F8F6] text-[#132B47] px-6 py-8 sm:px-9 sm:py-10 shadow-[0_18px_46px_rgba(0,0,0,0.2)] min-h-[370px] sm:min-h-[410px] flex flex-col justify-start">
+              {submitted ? (
+                <div className="my-auto text-center py-4">
+                  <div className="w-14 h-14 rounded-full bg-[#E0F3EE] text-[#157E77] flex items-center justify-center mx-auto mb-4">
+                    <CheckCircle2 className="w-8 h-8" />
                   </div>
-                ) : (
-                  <>
-                    <h2 className="text-[22px] sm:text-[24px] font-extrabold text-[#132B47]">
-                      Send Us a Message
-                    </h2>
-                    <p className="mt-1.5 text-sm text-[#4F6580] font-medium">
-                      Fill out the form below and our Narayanganj center team will get back to you promptly.
-                    </p>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#157E77]">
+                    Reference:{' '}
+                    <span className="font-mono tabular-nums">{submitted.referenceId}</span>
+                  </p>
+                  <h2
+                    id="contact-confirmation-heading"
+                    className="mt-1.5 text-[24px] font-bold text-[#145550]"
+                    style={{ fontFamily: 'var(--font-hand)' }}
+                  >
+                    We&apos;ll call you back soon, {submitted.fullName}!
+                  </h2>
+                  <p className="mt-2.5 text-sm text-[#3F5765] max-w-[380px] mx-auto leading-relaxed">
+                    Our care coordinator will reach out at{' '}
+                    <strong className="text-[#132B47]">{submitted.phone}</strong> regarding{' '}
+                    <strong className="text-[#132B47]">{submitted.interestedIn}</strong> for your
+                    child ({submitted.childAge}).
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="mt-6 inline-flex items-center justify-center bg-[#177E77] hover:bg-[#126761] text-white text-sm font-semibold px-7 py-3 rounded-full transition-colors"
+                  >
+                    Send another request
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <h2
+                    className="text-[22px] sm:text-[25px] font-bold text-[#145550]"
+                    style={{ fontFamily: 'var(--font-hand)' }}
+                  >
+                    Request a call back
+                  </h2>
 
-                    <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                          <label
-                            htmlFor="contact-name"
-                            className="block text-xs font-bold text-[#132B47] mb-1.5"
-                          >
-                            Your Full Name *
-                          </label>
-                          <input
-                            id="contact-name"
-                            type="text"
-                            value={form.fullName}
-                            onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-                            placeholder="e.g., Nusrat Jahan"
-                            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-[#132B47] focus:border-[#0C7C7B] focus:outline-none"
-                          />
-                          {errors.fullName && (
-                            <p role="alert" className="mt-1 text-xs font-medium text-rose-600">
-                              {errors.fullName}
-                            </p>
-                          )}
-                        </div>
-
-                        <div>
-                          <label
-                            htmlFor="contact-phone"
-                            className="block text-xs font-bold text-[#132B47] mb-1.5"
-                          >
-                            Phone Number *
-                          </label>
-                          <input
-                            id="contact-phone"
-                            type="tel"
-                            value={form.phone}
-                            onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                            placeholder="01410-999409"
-                            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-[#132B47] focus:border-[#0C7C7B] focus:outline-none"
-                          />
-                          {errors.phone && (
-                            <p role="alert" className="mt-1 text-xs font-medium text-rose-600">
-                              {errors.phone}
-                            </p>
-                          )}
-                        </div>
+                  <form onSubmit={handleSubmit} noValidate className="mt-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-5">
+                      {/* Your name */}
+                      <div>
+                        <label
+                          htmlFor="contact-name"
+                          className="block text-[12.5px] font-semibold text-[#3C5552] mb-1.5"
+                        >
+                          Your name
+                        </label>
+                        <input
+                          id="contact-name"
+                          type="text"
+                          value={form.fullName}
+                          onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                          className="w-full rounded-[12px] bg-white border border-[#DCE5E1] px-3.5 py-2.5 text-[14px] text-[#132B47] placeholder:text-[#98ABA8] focus:border-[#177E77] focus:outline-none transition-colors"
+                        />
+                        {errors.fullName && (
+                          <p role="alert" className="mt-1 text-xs font-medium text-rose-600">
+                            {errors.fullName}
+                          </p>
+                        )}
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                          <label
-                            htmlFor="contact-email"
-                            className="block text-xs font-bold text-[#132B47] mb-1.5"
-                          >
-                            Email Address (Optional)
-                          </label>
-                          <input
-                            id="contact-email"
-                            type="email"
-                            value={form.email}
-                            onChange={(e) => setForm({ ...form, email: e.target.value })}
-                            placeholder="parent@example.com"
-                            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-[#132B47] focus:border-[#0C7C7B] focus:outline-none"
-                          />
-                          {errors.email && (
-                            <p role="alert" className="mt-1 text-xs font-medium text-rose-600">
-                              {errors.email}
-                            </p>
-                          )}
-                        </div>
+                      {/* Phone number */}
+                      <div>
+                        <label
+                          htmlFor="contact-phone"
+                          className="block text-[12.5px] font-semibold text-[#3C5552] mb-1.5"
+                        >
+                          Phone number
+                        </label>
+                        <input
+                          id="contact-phone"
+                          type="tel"
+                          value={form.phone}
+                          onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                          className="w-full rounded-[12px] bg-white border border-[#DCE5E1] px-3.5 py-2.5 text-[14px] text-[#132B47] placeholder:text-[#98ABA8] focus:border-[#177E77] focus:outline-none transition-colors"
+                        />
+                        {errors.phone && (
+                          <p role="alert" className="mt-1 text-xs font-medium text-rose-600">
+                            {errors.phone}
+                          </p>
+                        )}
+                      </div>
 
-                        <div>
-                          <label
-                            htmlFor="contact-topic"
-                            className="block text-xs font-bold text-[#132B47] mb-1.5"
-                          >
-                            Service / Topic
-                          </label>
+                      {/* Child's age */}
+                      <div>
+                        <label
+                          htmlFor="contact-child-age"
+                          className="block text-[12.5px] font-semibold text-[#3C5552] mb-1.5"
+                        >
+                          Child&apos;s age
+                        </label>
+                        <input
+                          id="contact-child-age"
+                          type="text"
+                          value={form.childAge}
+                          onChange={(e) => setForm({ ...form, childAge: e.target.value })}
+                          placeholder="e.g. 3 years"
+                          className="w-full rounded-[12px] bg-white border border-[#DCE5E1] px-3.5 py-2.5 text-[14px] text-[#132B47] placeholder:text-[#98ABA8] focus:border-[#177E77] focus:outline-none transition-colors"
+                        />
+                        {errors.childAge && (
+                          <p role="alert" className="mt-1 text-xs font-medium text-rose-600">
+                            {errors.childAge}
+                          </p>
+                        )}
+                      </div>
+
+                      {/* Interested in */}
+                      <div>
+                        <label
+                          htmlFor="contact-interest"
+                          className="block text-[12.5px] font-semibold text-[#3C5552] mb-1.5"
+                        >
+                          Interested in
+                        </label>
+                        <div className="relative">
                           <select
-                            id="contact-topic"
-                            value={form.topic}
-                            onChange={(e) => setForm({ ...form, topic: e.target.value })}
-                            className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#132B47] focus:border-[#0C7C7B] focus:outline-none"
+                            id="contact-interest"
+                            value={form.interestedIn}
+                            onChange={(e) =>
+                              setForm({ ...form, interestedIn: e.target.value })
+                            }
+                            className="w-full appearance-none rounded-[12px] bg-white border border-[#DCE5E1] pl-3.5 pr-9 py-2.5 text-[14px] text-[#132B47] focus:border-[#177E77] focus:outline-none transition-colors"
                           >
-                            {TOPIC_OPTIONS.map((option) => (
+                            {INTEREST_OPTIONS.map((option) => (
                               <option key={option} value={option}>
                                 {option}
                               </option>
                             ))}
                           </select>
+                          <ChevronDown
+                            className="w-4 h-4 text-[#5A726F] pointer-events-none absolute right-3 top-1/2 -translate-y-1/2"
+                            aria-hidden="true"
+                          />
                         </div>
                       </div>
+                    </div>
 
-                      <div>
-                        <label
-                          htmlFor="contact-message"
-                          className="block text-xs font-bold text-[#132B47] mb-1.5"
-                        >
-                          Your Message *
-                        </label>
-                        <textarea
-                          id="contact-message"
-                          rows={5}
-                          value={form.message}
-                          onChange={(e) => setForm({ ...form, message: e.target.value })}
-                          placeholder="Tell us about your child's age, questions, or how we can help..."
-                          className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-[#132B47] focus:border-[#0C7C7B] focus:outline-none resize-none"
-                        />
-                        {errors.message && (
-                          <p role="alert" className="mt-1 text-xs font-medium text-rose-600">
-                            {errors.message}
-                          </p>
-                        )}
-                      </div>
-
-                      <div className="pt-2">
-                        <button
-                          type="submit"
-                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#0C7C7B] hover:bg-[#096463] active:scale-[0.98] text-white text-sm font-bold px-7 py-3.5 rounded-full shadow-sm transition-all"
-                        >
-                          <Send className="w-4 h-4" aria-hidden="true" />
-                          <span>Send Message</span>
-                        </button>
-                      </div>
-                    </form>
-                  </>
-                )}
-              </div>
+                    <div className="mt-6">
+                      <button
+                        type="submit"
+                        className="inline-flex items-center justify-center bg-[#177E77] hover:bg-[#126761] active:scale-[0.98] text-white text-[14px] font-semibold px-7 py-3 rounded-full shadow-xs transition-all"
+                      >
+                        Request a call back
+                      </button>
+                    </div>
+                  </form>
+                </>
+              )}
             </div>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 };

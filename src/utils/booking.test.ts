@@ -75,23 +75,20 @@ test('validateContactForm flags invalid or missing contact fields and accepts va
   const invalid: ContactFormInput = {
     fullName: 'A',
     phone: '123',
-    email: 'bad-email',
-    topic: 'General Inquiry',
-    message: 'Hi',
+    childAge: '',
+    interestedIn: 'Not sure yet',
   };
   const errs = validateContactForm(invalid);
   assert.equal(hasContactErrors(errs), true);
   assert.ok(errs.fullName);
   assert.ok(errs.phone);
-  assert.ok(errs.email);
-  assert.ok(errs.message);
+  assert.ok(errs.childAge);
 
   const valid: ContactFormInput = {
     fullName: 'Mahmudul Hasan',
     phone: '01711-234567',
-    email: 'mahmud@example.com',
-    topic: 'Speech & Language Therapy',
-    message: 'We would like to schedule an assessment for our 4-year-old son.',
+    childAge: '3 years',
+    interestedIn: 'Speech & Language Therapy',
   };
   assert.equal(hasContactErrors(validateContactForm(valid)), false);
   assert.equal(generateInquiryReference(7), 'INQ-2026-1007');
