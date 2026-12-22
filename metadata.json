@@ -1,0 +1,6 @@
+{
+  "name": "Blooming Mind Therapy & Wellness Center",
+  "description": "Compassionate, evidence-based pediatric therapy services including Speech & Language Therapy, Occupational Therapy, ABA Therapy, Preschool Program, and Special School.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
